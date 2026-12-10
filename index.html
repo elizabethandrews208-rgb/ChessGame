@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chessly – Play Chess Online</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+
+<header><div class="w top">
+  <a class="brand" href="#home" aria-label="Chessly home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1c1410"/><path d="M32 10l4 6h-3v4c6 2 10 7 10 14 0 4-2 7-5 9h5v5H21v-5h5c-3-2-5-5-5-9 0-7 4-12 10-14v-4h-3z" fill="#f5d38a"/></svg>
+    <span class="logo">chess<b>ly</b></span>
+  </a>
+  <nav class="links" id="nav">
+    <a href="#home" data-p="home">Home</a><a href="#play" data-p="play">Play</a><a href="#learn" data-p="learn">Learn</a><a href="#about" data-p="about">About</a><a href="#contact" data-p="contact">Contact</a>
+  </nav>
+  <button class="burger" id="bg" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header>
+
+<main>
+<!-- HOME -->
+<div class="page" id="p-home">
+  <section class="hero"><div class="in w">
+    <span class="pill">♞ FREE · NO SIGN-UP</span>
+    <h1>Think ahead. <em>Play chess.</em></h1>
+    <p>Challenge the computer at three levels or play a friend on the same screen. Full rules, hints and undo included.</p>
+    <a class="btn" href="#play">Play now →</a><a class="btn ghost" href="#learn">Learn the rules</a>
+  </div></section>
+  <div class="w">
+    <div class="feat">
+      <div><img src="https://images.unsplash.com/photo-1560174038-da43ac74f01b?auto=format&fit=crop&w=700&h=470&q=70" alt="Chess pieces on a board" loading="lazy" data-e="♟️"><h3>🤖 Play the computer</h3><p>Easy, Medium or Hard. Pick your colour and go.</p></div>
+      <div><img src="https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=700&h=470&q=70" alt="Two players at a chessboard" loading="lazy" data-e="👥"><h3>👥 Two players</h3><p>Pass-and-play with a friend on one device.</p></div>
+      <div><img src="https://images.unsplash.com/photo-1586165368502-1bad197a6461?auto=format&fit=crop&w=700&h=470&q=70" alt="Close-up of a knight piece" loading="lazy" data-e="💡"><h3>💡 Hints &amp; undo</h3><p>Stuck? Ask for a hint or take a move back.</p></div>
+    </div>
+    <h2 class="sec">Chess on screen</h2><p class="sub">Great films and series about chess to watch between games.</p>
+    <div class="movies">
+      <div><img src="https://images.unsplash.com/photo-1528819622765-d6bcf132f793?auto=format&fit=crop&w=600&h=420&q=70" alt="Chess game in progress" loading="lazy" data-e="🎬"><h3>The Queen’s Gambit</h3><small>Miniseries · 2020 · Drama</small><p>A young prodigy rises through the chess world.</p></div>
+      <div><img src="https://images.unsplash.com/photo-1580541832626-2a7131ee809f?auto=format&fit=crop&w=600&h=420&q=70" alt="Chessboard" loading="lazy" data-e="🎬"><h3>Searching for Bobby Fischer</h3><small>Film · 1993 · Drama</small><p>A boy’s talent sparks a tug-of-war over his childhood.</p></div>
+      <div><img src="https://images.unsplash.com/photo-1604948501466-4e9c339b9c24?auto=format&fit=crop&w=600&h=420&q=70" alt="Child learning chess" loading="lazy" data-e="🎬"><h3>Queen of Katwe</h3><small>Film · 2016 · Drama</small><p>A girl from Kampala becomes a chess champion.</p></div>
+      <div><img src="https://images.unsplash.com/photo-1523875194681-bedd468c58bf?auto=format&fit=crop&w=600&h=420&q=70" alt="Pieces mid-game" loading="lazy" data-e="🎬"><h3>Pawn Sacrifice</h3><small>Film · 2014 · Biography</small><p>The tense road to the 1972 world championship.</p></div>
+    </div>
+    <section class="promo"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&h=600&q=70" alt="Chess strategy" loading="lazy" data-e="♟️"><div><span class="tag">READY?</span><h2>Your move.</h2><p>Every grandmaster started with the first pawn push. Sit down, take a breath and play.</p><a class="btn" href="#play">Start a game</a></div></section>
+  </div>
+</div>
+
+<!-- PLAY -->
+<div class="page" id="p-play"><div class="w">
+  <div class="phead" style="background-image:url('https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=1400&q=70')"><h1>Play Chess</h1></div>
+  <div class="game">
+    <div class="bwrap">
+      <div class="pl top" id="plTop"><b id="nTop"></b><span class="cap" id="capTop"></span></div>
+      <div class="board" id="board" role="grid" aria-label="Chess board"></div>
+      <div class="pl bot" id="plBot"><b id="nBot"></b><span class="cap" id="capBot"></span></div>
+    </div>
+    <aside class="side">
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="btns"><button class="btn sm" id="bNew">New game</button><button class="btn out sm" id="bUndo">↶ Undo</button><button class="btn out sm" id="bHint">💡 Hint</button><button class="btn out sm" id="bFlip">⇅ Flip</button></div>
+      <div class="opts"><label>Theme <select id="theme"><option value="classic">Classic green</option><option value="wood">Wood</option><option value="blue">Ocean blue</option><option value="purple">Royal purple</option></select></label></div>
+      <div class="moves" id="moves" aria-label="Move list"></div>
+    </aside>
+  </div>
+</div></div>
+
+<!-- LEARN -->
+<div class="page" id="p-learn"><div class="w">
+  <div class="phead" style="background-image:url('https://images.unsplash.com/photo-1586165368502-1bad197a6461?auto=format&fit=crop&w=1400&q=70')"><h1>Learn Chess</h1></div>
+  <div class="two"><div><h2>The goal: checkmate</h2><p>Trap the opponent’s king so it is attacked and has no safe move. Along the way, win material, control the centre and keep your king safe.</p><p>Moves also include castling, en passant and promotion. Chessly enforces all the rules for you.</p><a class="btn" href="#play">Try it now</a></div>
+  <img src="https://images.unsplash.com/photo-1580541832626-2a7131ee809f?auto=format&fit=crop&w=900&h=675&q=70" alt="Chessboard from above" loading="lazy" data-e="♟️"></div>
+  <h2 class="sec">How the pieces move</h2>
+  <div class="pieces" id="pieces"></div>
+  <h2 class="sec">Beginner tips</h2>
+  <div class="tips">
+    <div><img src="https://images.unsplash.com/photo-1523875194681-bedd468c58bf?auto=format&fit=crop&w=600&h=420&q=70" alt="Centre of the board" loading="lazy" data-e="🎯"><h3>Control the centre</h3><p>Pawns and pieces on e4, d4, e5 and d5 give you space.</p></div>
+    <div><img src="https://images.unsplash.com/photo-1604948501466-4e9c339b9c24?auto=format&fit=crop&w=600&h=420&q=70" alt="Developing pieces" loading="lazy" data-e="🚀"><h3>Develop your pieces</h3><p>Bring out knights and bishops before moving the same piece twice.</p></div>
+    <div><img src="https://images.unsplash.com/photo-1528819622765-d6bcf132f793?auto=format&fit=crop&w=600&h=420&q=70" alt="Castling" loading="lazy" data-e="🏰"><h3>Castle early</h3><p>Tuck your king away and connect your rooks.</p></div>
+    <div><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&h=420&q=70" alt="Thinking" loading="lazy" data-e="🤔"><h3>Check before you move</h3><p>Ask: what is my opponent threatening now?</p></div>
+  </div>
+</div></div>
+
+<!-- ABOUT -->
+<div class="page" id="p-about"><div class="w">
+  <div class="phead" style="background-image:url('https://images.unsplash.com/photo-1560174038-da43ac74f01b?auto=format&fit=crop&w=1400&q=70')"><h1>About Chessly</h1></div>
+  <div class="two"><div><h2>A game for every mind</h2><p>Chessly is a clean, fast chess game that runs right in your browser. It follows the full rules of chess and includes a computer opponent with three levels.</p><p>No accounts, no ads and no waiting. Your current game is saved on this device.</p><a class="btn" href="#play">Play a game</a></div>
+  <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&h=675&q=70" alt="Players thinking" loading="lazy" data-e="♟️"></div>
+</div></div>
+
+<!-- CONTACT -->
+<div class="page" id="p-contact"><div class="w">
+  <div class="phead" style="background-image:url('https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=1400&q=70')"><h1>Contact us</h1></div>
+  <div class="cgrid"><img class="cimg" src="https://images.unsplash.com/photo-1556745757-8d76bdb6984b?auto=format&fit=crop&w=900&h=675&q=70" alt="Friendly support" loading="lazy" data-e="💬">
+    <div class="card2"><h3>Say hello</h3><input class="f" id="cn" placeholder="Your name"><textarea class="f" id="ct" rows="4" placeholder="How can we help?"></textarea><button class="btn" id="cs">Send email</button><p class="sub">Or write to <a href="mailto:hello@chessly.example">hello@chessly.example</a></p></div></div>
+</div></div>
+</main>
+
+<footer><div class="w">
+  <div class="fg">
+    <div><a class="brand" href="#home"><span class="logo">chess<b>ly</b></span></a><p>Think ahead. Play chess.</p></div>
+    <div><h4>Play</h4><a href="#play">Play now</a><a href="#learn">Learn</a></div>
+    <div><h4>Company</h4><a href="#about">About</a><a href="#contact">Contact</a></div>
+    <div><h4>Get in touch</h4><a href="mailto:hello@chessly.example">hello@chessly.example</a></div>
+  </div>
+  <div class="copy">© <span id="yr"></span> Chessly. Film and series titles are mentioned for fun and belong to their owners.</div>
+</div></footer>
+
+<!-- NEW GAME -->
+<div class="modal" id="nm" hidden><div class="mbox"><h2>New game</h2>
+  <label>Opponent<select id="oMode"><option value="cpu">Computer</option><option value="two">Two players (same screen)</option></select></label>
+  <label id="oColL">I play<select id="oCol"><option value="w">White</option><option value="b">Black</option><option value="r">Random</option></select></label>
+  <label id="oLvL">Level<select id="oLv"><option value="1">Easy</option><option value="2" selected>Medium</option><option value="3">Hard</option></select></label>
+  <div class="mact"><button class="btn" id="oGo">Start game</button><button class="btn out" id="oCancel">Cancel</button></div></div></div>
+<!-- PROMOTION -->
+<div class="modal" id="pm" hidden><div class="mbox sm"><h3>Promote pawn to</h3><div class="pro" id="proBtns"></div></div></div>
+<!-- RESULT -->
+<div class="modal" id="rm" hidden><div class="mbox sm"><div class="big" id="rIcon"></div><h2 id="rTitle"></h2><p class="sub" id="rSub"></p><div class="mact"><button class="btn" id="rAgain">Play again</button><button class="btn out" id="rClose">Close</button></div></div></div>
+<div class="toast" id="toast" hidden></div>
+<script src="script.js"></script>
+</body>
+</html>
